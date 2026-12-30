@@ -135,7 +135,6 @@ the script reproduces the inversion results and the figures of the corresponding
 | 3 | Velocity + base of sediments (§4.3) | `run_joint_checkerboard_sed.py` | `example_inv_joint_sed/` | generated in script | three comparison schemes |
 | 4 | Pg water-layer multiples (§4.4) | `run_pgss_checkerboard.py` | `example_inv_pgss/` | generated in script | four phase combinations |
 | 5 | SCS real data (§5) | `run_scs_inversion.py` | `SCS_example/inversion/` | `SCS_example/` (included) | `summary_panel.png`, model, Moho |
-| 6 | Custom phases | `demo_custom_phases/` | — | `phases.in` in folder | ray paths for user-defined phases |
 
 Approximate run times on a 4-core desktop: examples 1–4 take a few minutes each; example 5
 takes about 10 min (8 iterations, 16,974 traveltimes, ~10⁵ velocity nodes).
