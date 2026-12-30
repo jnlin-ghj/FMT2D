@@ -57,7 +57,6 @@ FMT2D/
 ├── example_inv_joint_sed/      # example 3: velocity + base of sediments
 ├── example_inv_pgss/           # example 4: Pg water-layer multiples
 ├── SCS_example/                # example 5: real OBS profile (South China Sea)
-├── demo_custom_phases/         # user-defined phase set through phases.in
 ├── run_vel_checkerboard.py     # driver scripts (one per example)
 ├── run_joint_checkerboard_moho.py
 ├── run_joint_checkerboard_sed.py
