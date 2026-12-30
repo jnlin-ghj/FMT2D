@@ -1,0 +1,8 @@
+Iteration    1 ndata= 16582 RMS=    0.31201931 RMS_new=    0.14995081 avg_dmv= 3.764E-02 wdv= 5.000E-01 wdd= 3.000E-02
+Iteration    2 ndata= 16678 RMS=    0.14974477 RMS_new=    0.11428136 avg_dmv= 3.770E-02 wdv= 5.000E-01 wdd= 3.000E-02
+Iteration    3 ndata= 16720 RMS=    0.11448897 RMS_new=    0.10294404 avg_dmv= 3.655E-02 wdv= 5.000E-01 wdd= 3.000E-02
+Iteration    4 ndata= 16702 RMS=    0.10305525 RMS_new=    0.09684246 avg_dmv= 3.626E-02 wdv= 5.000E-01 wdd= 3.000E-02
+Iteration    5 ndata= 16696 RMS=    0.09685093 RMS_new=    0.09450479 avg_dmv= 3.560E-02 wdv= 5.000E-01 wdd= 3.000E-02
+Iteration    6 ndata= 16719 RMS=    0.09449812 RMS_new=    0.09310940 avg_dmv= 3.571E-02 wdv= 5.000E-01 wdd= 3.000E-02
+Iteration    7 ndata= 16719 RMS=    0.09317000 RMS_new=    0.09269522 avg_dmv= 3.525E-02 wdv= 5.000E-01 wdd= 3.000E-02
+Iteration    8 ndata= 16721 RMS=    0.09270374 RMS_new=    0.09236425 avg_dmv= 3.535E-02 wdv= 5.000E-01 wdd= 3.000E-02

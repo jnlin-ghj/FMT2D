@@ -1,0 +1,416 @@
+============================================
+  INVERT2D - Standalone Inversion Program
+============================================
+
+  smesh_vp file:    ./init_vp.smesh
+  moho file:        ./init_moho.dat
+  sed_bottom file:  ./init_sed_bottom.dat
+  geom file:        ./geom_pg+pmp+pn.dat
+  obs_times file:   
+  niter:               8
+  lam_damp:           0.5000
+  lam_smooth:         6.0000
+  inv_crit_chi:       2.5000
+  lsqr_max_iter:       300
+  target_pert:        0.0250
+  lam_damp_iface:     0.0300
+  lam_smooth_iface:   5.0000
+  refl_weight:        1.0000
+  phase_wt_pmp:       1.0000
+  phase_wt_pgss:      1.0000
+  phase_wt_psed:      1.0000
+  corr_x:             2.5000
+  corr_z:             1.9000
+  smooth_type:         2
+  target_dd:          0.3000
+  iface_step_ratio:   1.0000
+  max_rel_pert:       0.0800
+  alt_inv_mode:        0
+  corr_x_iface:       1.5000
+
+  Read smesh: ./init_vp.smesh
+    nx = 1051  nz = 234
+    vwater =    1.500
+    x range:    0.000 to  315.000
+    topo range:    0.012 to    4.200
+    zpos_rel range:    0.000 to   34.950
+    vel range:    1.800 to    8.100
+  Read refl: ./init_moho.dat
+    nx_refl = 1051
+    x range:    0.000 to  315.000
+    z range:   11.000 to   19.000
+  Read refl: ./init_sed_bottom.dat
+    nx_refl = 1051
+    x range:    0.000 to  315.000
+    z range:    1.064 to    6.975
+  Read geom: ./geom_pg+pmp+pn.dat
+    nobs = 22
+    nrec_total = 16974
+
+  Building FMT2D model from input...
+  Interfaces set up
+  Velocity grid set up
+  Propagation grid: nx=  1051 nz=   148
+  Velocity grid (resampled): nx=  1051 nz=   148
+  vg active nodes (after water mask) =   145637
+  Model setup complete
+  Using built-in phase set: 5 phases
+  Sources and receivers initialized
+
+  Starting inversion...
+
+  Inversion parameters: n_inv_parms =   146688
+  Inversion active:     n_inv_active =   146688
+  Velocity grids to invert:    1
+  Interfaces to invert:        1
+  vgrid( 1): nx=  1051 nz=   148 n_active=  145637 z(1)=   0.000 z(nz)=  44.100
+  pgrid v range:    1.5000 to    8.1000
+  region 1 v range:    1.5000 to    2.2502
+  region 2 v range:    1.5000 to    5.5312
+  region 3 v range:    5.2692 to    6.8766
+  region 4 v range:    6.9127 to    8.0872
+  region 5 v range:    1.9828 to    8.0872
+  region 6 v range:    1.9828 to    6.8766
+    forward breakdown: FMM=     1.31 s, trace=     4.73 s, frechet=     2.41 s
+  Written residuals to residuals_initial.dat ndata= 16582
+  Written ray density to ray_density_initial.dat max_count=   18019.9
+  === Smoothing operator scale (mean row norm) ===
+    velocity : Laplacian=    4.46  Gaussian=    2.57 (R_h=    2.08, R_v=    1.50)
+    interface: Laplacian=    2.45  Gaussian=    8.17
+    Equivalent weight: lam_gauss_vel = lam_lap_vel *    1.734  (same penalty magnitude)
+    Equivalent weight: lam_gauss_iface = lam_lap_iface *    0.300  (same penalty magnitude)
+    smooth_type=2
+    current effective velocity weight  =    15.4160
+    current effective interface weight =    40.8349
+  Iteration    1 alt_inv_mode=0
+  pgrid v range:    1.5000 to    8.1000
+  region 1 v range:    1.5000 to    2.2502
+  region 2 v range:    1.5000 to    5.5312
+  region 3 v range:    5.2692 to    6.8766
+  region 4 v range:    6.9127 to    8.0872
+  region 5 v range:    1.9828 to    8.0872
+  region 6 v range:    1.9828 to    6.8766
+    forward breakdown: FMM=     1.33 s, trace=     4.81 s, frechet=     1.81 s
+  ndata= 16582 n_outliers=   0 crit_chi=  2.50
+  RMS by phase:
+    path=1 n= 11399 RMS=    0.306212
+    path=3 n=  5183 RMS=    0.324425
+  Interface params with Frechet:    802 /   1051
+    RMS_orig=    0.31201931
+    Ray-covered nodes:  50769 / 146688
+  FD verification of Frechet derivatives (ds=1e-4 s/km):
+  ircv=   1 iray=  1 pdev1=  4.8687E-03 dt_fd=  4.8687E-07 dt_pred=  4.8687E-07 ratio=    1.0000 idx=  4806 ix=   3 iz=  15
+  ircv=   1 iray=  1 dt_fd=  4.8687E-07 dt_pred=  4.8687E-07 ratio=    1.0000 idx=  4806 ix=   3 iz=  15
+  ircv=   2 iray=  1 pdev1=  6.9275E-02 dt_fd=  6.9275E-06 dt_pred=  6.9275E-06 ratio=    1.0000 idx=  4807 ix=   4 iz=  15
+  ircv=   2 iray=  1 dt_fd=  6.9275E-06 dt_pred=  6.9275E-06 ratio=    1.0000 idx=  4807 ix=   4 iz=  15
+  ircv=   3 iray=  1 pdev1=  1.5843E-01 dt_fd=  1.5843E-05 dt_pred=  1.5843E-05 ratio=    1.0000 idx=  4808 ix=   5 iz=  15
+  ircv=   3 iray=  1 dt_fd=  1.5843E-05 dt_pred=  1.5843E-05 ratio=    1.0000 idx=  4808 ix=   5 iz=  15
+  ircv=   4 iray=  1 pdev1=  1.5760E-01 dt_fd=  1.5760E-05 dt_pred=  1.5760E-05 ratio=    1.0000 idx=  4809 ix=   6 iz=  15
+  ircv=   4 iray=  1 dt_fd=  1.5760E-05 dt_pred=  1.5760E-05 ratio=    1.0000 idx=  4809 ix=   6 iz=  15
+  ircv=   5 iray=  1 dt_fd=  1.6332E-06 dt_pred=  1.6332E-06 ratio=    1.0000 idx=  4809 ix=   6 iz=  15
+  ircv=   6 iray=  1 dt_fd=  1.5763E-05 dt_pred=  1.5763E-05 ratio=    1.0000 idx=  4810 ix=   7 iz=  15
+  ircv=   7 iray=  1 dt_fd=  1.5786E-05 dt_pred=  1.5786E-05 ratio=    1.0000 idx=  4811 ix=   8 iz=  15
+  ircv=   8 iray=  1 dt_fd=  6.9481E-06 dt_pred=  6.9481E-06 ratio=    1.0000 idx=  4811 ix=   8 iz=  15
+  ircv=   9 iray=  1 dt_fd=  1.5843E-05 dt_pred=  1.5843E-05 ratio=    1.0000 idx=  4812 ix=   9 iz=  15
+  ircv=  10 iray=  1 dt_fd=  5.3894E-06 dt_pred=  5.3894E-06 ratio=    1.0000 idx=  4812 ix=   9 iz=  15
+  FD verify: avg(dt_pred/dt_fd)=    1.000000 n_match=  20
+    gtg_diag: min= 6.210E-15 max= 3.565E+01 med= 0.000E+00
+    Active vel nodes:  49771 / 145637
+  Gaussian smooth matrix built: R_h nnz= 7608131, R_v nnz= 5191283
+  Interface Gaussian smooth matrix built: R_h nnz=   34411 corr_x_iface=   1.500
+    LSQR converged: iter=  301 rnorm= 1.729E+01 test2= 8.370E-04 time=    11.05 s
+    Fixed damping: wd=   0.500 avg_dmv=   3.764% avg_dmd=   1.637km
+    Final: wdv= 5.000E-01 wdd= 3.000E-02 avg_dmv=   3.764% avg_dmd=   1.637km
+  pgrid v range:    1.5000 to    8.1000
+  region 1 v range:    1.5000 to    2.2502
+  region 2 v range:    1.5000 to    5.6156
+  region 3 v range:    4.9300 to    7.4937
+  region 4 v range:    6.8341 to    8.0872
+  region 5 v range:    2.0212 to    8.0872
+  region 6 v range:    2.0212 to    7.4937
+    forward breakdown: FMM=     1.40 s, trace=     4.79 s, frechet=     0.00 s
+    forward (FMM+rays, no frechet):      6.20 s
+    step= 1.000 RMS=  0.149951
+Iteration    1 ndata= 16582 RMS=    0.31201931 RMS_new=    0.14995081 avg_dmv= 3.764E-02 wdv= 5.000E-01 wdd= 3.000E-02
+    ** New best model at iter    1 RMS=    0.14995081
+  Iteration    2 alt_inv_mode=0
+  pgrid v range:    1.5000 to    8.1000
+  region 1 v range:    1.5000 to    2.2502
+  region 2 v range:    1.5000 to    5.6156
+  region 3 v range:    4.9300 to    7.4937
+  region 4 v range:    6.8341 to    8.0872
+  region 5 v range:    2.0212 to    8.0872
+  region 6 v range:    2.0212 to    7.4937
+    forward breakdown: FMM=     1.46 s, trace=     5.03 s, frechet=     1.94 s
+  ndata= 16678 n_outliers=   0 crit_chi=  2.50
+  RMS by phase:
+    path=1 n= 11398 RMS=    0.118576
+    path=3 n=  5280 RMS=    0.201190
+  Interface params with Frechet:    791 /   1051
+    RMS_orig=    0.14974477
+    Ray-covered nodes:  49000 / 146688
+  FD verification of Frechet derivatives (ds=1e-4 s/km):
+  ircv=   1 iray=  1 pdev1=  1.5834E-01 dt_fd=  1.5834E-05 dt_pred=  1.5834E-05 ratio=    1.0000 idx=  4807 ix=   4 iz=  15
+  ircv=   1 iray=  1 dt_fd=  1.5834E-05 dt_pred=  1.5834E-05 ratio=    1.0000 idx=  4807 ix=   4 iz=  15
+  ircv=   2 iray=  1 pdev1=  3.1938E-02 dt_fd=  3.1938E-06 dt_pred=  3.1938E-06 ratio=    1.0000 idx=  4807 ix=   4 iz=  15
+  ircv=   2 iray=  1 dt_fd=  3.1938E-06 dt_pred=  3.1938E-06 ratio=    1.0000 idx=  4807 ix=   4 iz=  15
+  ircv=   3 iray=  1 pdev1=  1.5793E-01 dt_fd=  1.5793E-05 dt_pred=  1.5793E-05 ratio=    1.0000 idx=  4808 ix=   5 iz=  15
+  ircv=   3 iray=  1 dt_fd=  1.5793E-05 dt_pred=  1.5793E-05 ratio=    1.0000 idx=  4808 ix=   5 iz=  15
+  ircv=   4 iray=  1 pdev1=  1.5724E-01 dt_fd=  1.5724E-05 dt_pred=  1.5724E-05 ratio=    1.0000 idx=  4809 ix=   6 iz=  15
+  ircv=   4 iray=  1 dt_fd=  1.5724E-05 dt_pred=  1.5724E-05 ratio=    1.0000 idx=  4809 ix=   6 iz=  15
+  ircv=   5 iray=  1 dt_fd=  4.2716E-07 dt_pred=  4.2716E-07 ratio=    1.0000 idx=  4809 ix=   6 iz=  15
+  ircv=   6 iray=  1 dt_fd=  1.5733E-05 dt_pred=  1.5733E-05 ratio=    1.0000 idx=  4810 ix=   7 iz=  15
+  ircv=   7 iray=  1 dt_fd=  1.5763E-05 dt_pred=  1.5763E-05 ratio=    1.0000 idx=  4811 ix=   8 iz=  15
+  ircv=   8 iray=  1 dt_fd=  5.1268E-06 dt_pred=  5.1268E-06 ratio=    1.0000 idx=  4811 ix=   8 iz=  15
+  ircv=   9 iray=  1 dt_fd=  1.5824E-05 dt_pred=  1.5824E-05 ratio=    1.0000 idx=  4812 ix=   9 iz=  15
+  ircv=  10 iray=  1 dt_fd=  3.5890E-06 dt_pred=  3.5890E-06 ratio=    1.0000 idx=  4812 ix=   9 iz=  15
+  FD verify: avg(dt_pred/dt_fd)=    1.000000 n_match=  20
+    gtg_diag: min= 7.056E-16 max= 3.607E+01 med= 0.000E+00
+    Active vel nodes:  48003 / 145637
+    LSQR converged: iter=  301 rnorm= 1.682E+01 test2= 6.548E-04 time=    10.75 s
+    Fixed damping: wd=   0.500 avg_dmv=   3.770% avg_dmd=   2.743km
+    Final: wdv= 5.000E-01 wdd= 3.000E-02 avg_dmv=   3.770% avg_dmd=   2.743km
+  pgrid v range:    1.5000 to    8.1094
+  region 1 v range:    1.5000 to    2.2502
+  region 2 v range:    1.5000 to    5.5735
+  region 3 v range:    4.8986 to    8.0109
+  region 4 v range:    6.8286 to    8.1094
+  region 5 v range:    2.0163 to    8.1094
+  region 6 v range:    2.0163 to    8.0109
+    forward breakdown: FMM=     1.43 s, trace=     4.90 s, frechet=     0.00 s
+    forward (FMM+rays, no frechet):      6.34 s
+    step= 1.000 RMS=  0.114281
+Iteration    2 ndata= 16678 RMS=    0.14974477 RMS_new=    0.11428136 avg_dmv= 3.770E-02 wdv= 5.000E-01 wdd= 3.000E-02
+    ** New best model at iter    2 RMS=    0.11428136
+  Iteration    3 alt_inv_mode=0
+  pgrid v range:    1.5000 to    8.1094
+  region 1 v range:    1.5000 to    2.2502
+  region 2 v range:    1.5000 to    5.5735
+  region 3 v range:    4.8986 to    8.0109
+  region 4 v range:    6.8286 to    8.1094
+  region 5 v range:    2.0163 to    8.1094
+  region 6 v range:    2.0163 to    8.0109
+    forward breakdown: FMM=     1.44 s, trace=     5.04 s, frechet=     1.91 s
+  ndata= 16720 n_outliers=   0 crit_chi=  2.50
+  RMS by phase:
+    path=1 n= 11408 RMS=    0.094224
+    path=3 n=  5312 RMS=    0.148966
+  Interface params with Frechet:    792 /   1051
+    RMS_orig=    0.11448897
+    Ray-covered nodes:  48962 / 146688
+  FD verification of Frechet derivatives (ds=1e-4 s/km):
+  ircv=   1 iray=  1 pdev1=  1.5835E-01 dt_fd=  1.5835E-05 dt_pred=  1.5835E-05 ratio=    1.0000 idx=  4807 ix=   4 iz=  15
+  ircv=   1 iray=  1 dt_fd=  1.5835E-05 dt_pred=  1.5835E-05 ratio=    1.0000 idx=  4807 ix=   4 iz=  15
+  ircv=   2 iray=  1 pdev1=  3.1989E-02 dt_fd=  3.1989E-06 dt_pred=  3.1989E-06 ratio=    1.0000 idx=  4807 ix=   4 iz=  15
+  ircv=   2 iray=  1 dt_fd=  3.1989E-06 dt_pred=  3.1989E-06 ratio=    1.0000 idx=  4807 ix=   4 iz=  15
+  ircv=   3 iray=  1 pdev1=  1.5795E-01 dt_fd=  1.5795E-05 dt_pred=  1.5795E-05 ratio=    1.0000 idx=  4808 ix=   5 iz=  15
+  ircv=   3 iray=  1 dt_fd=  1.5795E-05 dt_pred=  1.5795E-05 ratio=    1.0000 idx=  4808 ix=   5 iz=  15
+  ircv=   4 iray=  1 pdev1=  1.5724E-01 dt_fd=  1.5724E-05 dt_pred=  1.5724E-05 ratio=    1.0000 idx=  4809 ix=   6 iz=  15
+  ircv=   4 iray=  1 dt_fd=  1.5724E-05 dt_pred=  1.5724E-05 ratio=    1.0000 idx=  4809 ix=   6 iz=  15
+  ircv=   5 iray=  1 dt_fd=  4.2780E-07 dt_pred=  4.2780E-07 ratio=    1.0000 idx=  4809 ix=   6 iz=  15
+  ircv=   6 iray=  1 dt_fd=  1.5734E-05 dt_pred=  1.5734E-05 ratio=    1.0000 idx=  4810 ix=   7 iz=  15
+  ircv=   7 iray=  1 dt_fd=  1.5763E-05 dt_pred=  1.5763E-05 ratio=    1.0000 idx=  4811 ix=   8 iz=  15
+  ircv=   8 iray=  1 dt_fd=  5.1273E-06 dt_pred=  5.1273E-06 ratio=    1.0000 idx=  4811 ix=   8 iz=  15
+  ircv=   9 iray=  1 dt_fd=  1.5824E-05 dt_pred=  1.5824E-05 ratio=    1.0000 idx=  4812 ix=   9 iz=  15
+  ircv=  10 iray=  1 dt_fd=  3.5935E-06 dt_pred=  3.5935E-06 ratio=    1.0000 idx=  4812 ix=   9 iz=  15
+  FD verify: avg(dt_pred/dt_fd)=    1.000000 n_match=  20
+    gtg_diag: min= 7.903E-15 max= 3.610E+01 med= 0.000E+00
+    Active vel nodes:  47938 / 145637
+    LSQR converged: iter=  301 rnorm= 1.693E+01 test2= 2.432E-04 time=    11.61 s
+    Fixed damping: wd=   0.500 avg_dmv=   3.655% avg_dmd=   3.325km
+    Final: wdv= 5.000E-01 wdd= 3.000E-02 avg_dmv=   3.655% avg_dmd=   3.325km
+  pgrid v range:    1.5000 to    8.1085
+  region 1 v range:    1.5000 to    2.2502
+  region 2 v range:    1.5000 to    5.5716
+  region 3 v range:    4.8977 to    7.9156
+  region 4 v range:    6.8246 to    8.1085
+  region 5 v range:    2.0168 to    8.1085
+  region 6 v range:    2.0168 to    7.9156
+    forward breakdown: FMM=     1.48 s, trace=     5.16 s, frechet=     0.00 s
+    forward (FMM+rays, no frechet):      6.65 s
+    step= 1.000 RMS=  0.102944
+Iteration    3 ndata= 16720 RMS=    0.11448897 RMS_new=    0.10294404 avg_dmv= 3.655E-02 wdv= 5.000E-01 wdd= 3.000E-02
+    ** New best model at iter    3 RMS=    0.10294404
+  Iteration    4 alt_inv_mode=0
+  pgrid v range:    1.5000 to    8.1085
+  region 1 v range:    1.5000 to    2.2502
+  region 2 v range:    1.5000 to    5.5716
+  region 3 v range:    4.8977 to    7.9156
+  region 4 v range:    6.8246 to    8.1085
+  region 5 v range:    2.0168 to    8.1085
+  region 6 v range:    2.0168 to    7.9156
+    forward breakdown: FMM=     1.50 s, trace=     5.12 s, frechet=     1.95 s
+  ndata= 16702 n_outliers=   0 crit_chi=  2.50
+  RMS by phase:
+    path=1 n= 11414 RMS=    0.093764
+    path=3 n=  5288 RMS=    0.120697
+  Interface params with Frechet:    776 /   1051
+    RMS_orig=    0.10305525
+    Ray-covered nodes:  49433 / 146688
+    gtg_diag: min= 4.367E-15 max= 3.598E+01 med= 0.000E+00
+    Active vel nodes:  48368 / 145637
+    LSQR converged: iter=  301 rnorm= 1.691E+01 test2= 1.377E-04 time=    12.20 s
+    Fixed damping: wd=   0.500 avg_dmv=   3.626% avg_dmd=   3.642km
+    Final: wdv= 5.000E-01 wdd= 3.000E-02 avg_dmv=   3.626% avg_dmd=   3.642km
+  pgrid v range:    1.5000 to    8.1107
+  region 1 v range:    1.5000 to    2.2502
+  region 2 v range:    1.5000 to    5.5596
+  region 3 v range:    4.8997 to    7.9132
+  region 4 v range:    6.8276 to    8.1107
+  region 5 v range:    2.0171 to    8.1107
+  region 6 v range:    2.0171 to    7.9132
+    forward breakdown: FMM=     1.50 s, trace=     5.16 s, frechet=     0.00 s
+    forward (FMM+rays, no frechet):      6.67 s
+    step= 1.000 RMS=  0.096842
+Iteration    4 ndata= 16702 RMS=    0.10305525 RMS_new=    0.09684246 avg_dmv= 3.626E-02 wdv= 5.000E-01 wdd= 3.000E-02
+    ** New best model at iter    4 RMS=    0.09684246
+  Iteration    5 alt_inv_mode=0
+  pgrid v range:    1.5000 to    8.1107
+  region 1 v range:    1.5000 to    2.2502
+  region 2 v range:    1.5000 to    5.5596
+  region 3 v range:    4.8997 to    7.9132
+  region 4 v range:    6.8276 to    8.1107
+  region 5 v range:    2.0171 to    8.1107
+  region 6 v range:    2.0171 to    7.9132
+    forward breakdown: FMM=     1.50 s, trace=     5.14 s, frechet=     1.97 s
+  ndata= 16696 n_outliers=   0 crit_chi=  2.50
+  RMS by phase:
+    path=1 n= 11411 RMS=    0.093160
+    path=3 n=  5285 RMS=    0.104376
+  Interface params with Frechet:    764 /   1051
+    RMS_orig=    0.09685093
+    Ray-covered nodes:  49728 / 146688
+    gtg_diag: min= 3.539E-15 max= 3.598E+01 med= 0.000E+00
+    Active vel nodes:  48675 / 145637
+    LSQR converged: iter=  301 rnorm= 1.675E+01 test2= 1.258E-04 time=    12.46 s
+    Fixed damping: wd=   0.500 avg_dmv=   3.560% avg_dmd=   3.897km
+    Final: wdv= 5.000E-01 wdd= 3.000E-02 avg_dmv=   3.560% avg_dmd=   3.897km
+  pgrid v range:    1.5000 to    8.1149
+  region 1 v range:    1.5000 to    2.2502
+  region 2 v range:    1.5000 to    5.5398
+  region 3 v range:    4.9106 to    7.9019
+  region 4 v range:    6.8258 to    8.1149
+  region 5 v range:    2.0165 to    8.1149
+  region 6 v range:    2.0165 to    7.9019
+    forward breakdown: FMM=     1.53 s, trace=     5.25 s, frechet=     0.00 s
+    forward (FMM+rays, no frechet):      6.78 s
+    step= 1.000 RMS=  0.094505
+Iteration    5 ndata= 16696 RMS=    0.09685093 RMS_new=    0.09450479 avg_dmv= 3.560E-02 wdv= 5.000E-01 wdd= 3.000E-02
+    ** New best model at iter    5 RMS=    0.09450479
+  Iteration    6 alt_inv_mode=0
+  pgrid v range:    1.5000 to    8.1149
+  region 1 v range:    1.5000 to    2.2502
+  region 2 v range:    1.5000 to    5.5398
+  region 3 v range:    4.9106 to    7.9019
+  region 4 v range:    6.8258 to    8.1149
+  region 5 v range:    2.0165 to    8.1149
+  region 6 v range:    2.0165 to    7.9019
+    forward breakdown: FMM=     1.52 s, trace=     5.40 s, frechet=     1.98 s
+  ndata= 16719 n_outliers=   0 crit_chi=  2.50
+  RMS by phase:
+    path=1 n= 11407 RMS=    0.092638
+    path=3 n=  5312 RMS=    0.098374
+  Interface params with Frechet:    769 /   1051
+    RMS_orig=    0.09449812
+    Ray-covered nodes:  50003 / 146688
+    gtg_diag: min= 7.961E-17 max= 3.594E+01 med= 0.000E+00
+    Active vel nodes:  48942 / 145637
+    LSQR converged: iter=  145 rnorm= 1.676E+01 test2= 9.876E-05 time=     5.91 s
+    Fixed damping: wd=   0.500 avg_dmv=   3.571% avg_dmd=   3.912km
+    Final: wdv= 5.000E-01 wdd= 3.000E-02 avg_dmv=   3.571% avg_dmd=   3.912km
+  pgrid v range:    1.5000 to    8.1202
+  region 1 v range:    1.5000 to    2.2502
+  region 2 v range:    1.5000 to    5.5379
+  region 3 v range:    4.9095 to    7.8986
+  region 4 v range:    6.8241 to    8.1202
+  region 5 v range:    2.0163 to    8.1202
+  region 6 v range:    2.0163 to    7.8986
+    forward breakdown: FMM=     1.62 s, trace=     5.90 s, frechet=     0.00 s
+    forward (FMM+rays, no frechet):      7.54 s
+    step= 1.000 RMS=  0.093109
+Iteration    6 ndata= 16719 RMS=    0.09449812 RMS_new=    0.09310940 avg_dmv= 3.571E-02 wdv= 5.000E-01 wdd= 3.000E-02
+    ** New best model at iter    6 RMS=    0.09310940
+  Iteration    7 alt_inv_mode=0
+  pgrid v range:    1.5000 to    8.1202
+  region 1 v range:    1.5000 to    2.2502
+  region 2 v range:    1.5000 to    5.5379
+  region 3 v range:    4.9095 to    7.8986
+  region 4 v range:    6.8241 to    8.1202
+  region 5 v range:    2.0163 to    8.1202
+  region 6 v range:    2.0163 to    7.8986
+    forward breakdown: FMM=     1.54 s, trace=     5.37 s, frechet=     2.01 s
+  ndata= 16719 n_outliers=   0 crit_chi=  2.50
+  RMS by phase:
+    path=1 n= 11407 RMS=    0.092664
+    path=3 n=  5312 RMS=    0.094248
+  Interface params with Frechet:    771 /   1051
+    RMS_orig=    0.09317000
+    Ray-covered nodes:  50130 / 146688
+    gtg_diag: min= 2.635E-19 max= 3.596E+01 med= 0.000E+00
+    Active vel nodes:  49044 / 145637
+    LSQR converged: iter=  217 rnorm= 1.674E+01 test2= 9.699E-05 time=     9.52 s
+    Fixed damping: wd=   0.500 avg_dmv=   3.525% avg_dmd=   4.011km
+    Final: wdv= 5.000E-01 wdd= 3.000E-02 avg_dmv=   3.525% avg_dmd=   4.011km
+  pgrid v range:    1.5000 to    8.1185
+  region 1 v range:    1.5000 to    2.2502
+  region 2 v range:    1.5000 to    5.5287
+  region 3 v range:    4.9141 to    7.8995
+  region 4 v range:    6.8244 to    8.1185
+  region 5 v range:    2.0159 to    8.1185
+  region 6 v range:    2.0159 to    7.8995
+    forward breakdown: FMM=     1.50 s, trace=     5.21 s, frechet=     0.00 s
+    forward (FMM+rays, no frechet):      6.72 s
+    step= 1.000 RMS=  0.092695
+Iteration    7 ndata= 16719 RMS=    0.09317000 RMS_new=    0.09269522 avg_dmv= 3.525E-02 wdv= 5.000E-01 wdd= 3.000E-02
+    ** New best model at iter    7 RMS=    0.09269522
+  Iteration    8 alt_inv_mode=0
+  pgrid v range:    1.5000 to    8.1185
+  region 1 v range:    1.5000 to    2.2502
+  region 2 v range:    1.5000 to    5.5287
+  region 3 v range:    4.9141 to    7.8995
+  region 4 v range:    6.8244 to    8.1185
+  region 5 v range:    2.0159 to    8.1185
+  region 6 v range:    2.0159 to    7.8995
+    forward breakdown: FMM=     1.51 s, trace=     5.38 s, frechet=     2.06 s
+  ndata= 16721 n_outliers=   0 crit_chi=  2.50
+  RMS by phase:
+    path=1 n= 11409 RMS=    0.092636
+    path=3 n=  5312 RMS=    0.092850
+  Interface params with Frechet:    771 /   1051
+    RMS_orig=    0.09270374
+    Ray-covered nodes:  49966 / 146688
+    gtg_diag: min= 5.158E-16 max= 3.599E+01 med= 0.000E+00
+    Active vel nodes:  48910 / 145637
+    LSQR converged: iter=   75 rnorm= 1.672E+01 test2= 9.906E-05 time=     3.07 s
+    Fixed damping: wd=   0.500 avg_dmv=   3.535% avg_dmd=   4.013km
+    Final: wdv= 5.000E-01 wdd= 3.000E-02 avg_dmv=   3.535% avg_dmd=   4.013km
+  pgrid v range:    1.5000 to    8.1223
+  region 1 v range:    1.5000 to    2.2502
+  region 2 v range:    1.5000 to    5.5370
+  region 3 v range:    4.9192 to    7.8982
+  region 4 v range:    6.8245 to    8.1223
+  region 5 v range:    2.0153 to    8.1223
+  region 6 v range:    2.0153 to    7.8982
+    forward breakdown: FMM=     1.51 s, trace=     5.26 s, frechet=     0.00 s
+    forward (FMM+rays, no frechet):      6.78 s
+    step= 1.000 RMS=  0.092364
+Iteration    8 ndata= 16721 RMS=    0.09270374 RMS_new=    0.09236425 avg_dmv= 3.535E-02 wdv= 5.000E-01 wdd= 3.000E-02
+    ** New best model at iter    8 RMS=    0.09236425
+  Restoring best model from iter    8 RMS=    0.09236425 (final iter=   9
+)
+  pgrid v range:    1.5000 to    8.1223
+  region 1 v range:    1.5000 to    2.2502
+  region 2 v range:    1.5000 to    5.5370
+  region 3 v range:    4.9192 to    7.8982
+  region 4 v range:    6.8245 to    8.1223
+  region 5 v range:    2.0153 to    8.1223
+  region 6 v range:    2.0153 to    7.8982
+    forward breakdown: FMM=     1.50 s, trace=     5.14 s, frechet=     1.97 s
+  Written residuals to residuals_final.dat ndata= 16721
+  Written ray density to ray_density_final.dat max_count=   16366.9
+
+  Inversion complete
+  Total time:       271.40 sec
+  INVERT2D finished
+
+--- STDERR ---

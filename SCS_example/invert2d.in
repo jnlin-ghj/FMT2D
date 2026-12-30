@@ -1,0 +1,22 @@
+./init_vp.smesh
+./init_moho.dat
+./init_sed_bottom.dat
+./geom_pg+pmp+pn.dat
+8
+0.5
+6
+2.5
+300
+0.025
+0.03
+5.0
+1.0
+1.0
+1.0
+1.0
+2.5
+1.9
+2 0.3 1.0 0.08
+0
+1.5
+0.0
