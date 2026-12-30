@@ -210,7 +210,7 @@ LEG   6 1 4 2 1 1
   the inversion always builds rays from the phase index in `geom.dat`.
 - Limits: 64 phases, 16 legs per phase, P waves only.
 
-See `demo_custom_phases/` for a complete working example and the manual (Chapter 7) for the
+See the manual (Chapter 7) for the
 full description of every field.
 
 ---
