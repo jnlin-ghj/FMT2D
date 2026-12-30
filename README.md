@@ -262,7 +262,6 @@ so every number reported in the manuscript can be regenerated.
 
 - `docs/FMT2D_Theory_and_User_Manual_v2.1_EN.docx` — theory, file formats, parameter reference
   and worked examples (English).
-- `docs/FMT2D_Manual_v2.1_CN.pdf` — Chinese edition.
 
 ---
 
