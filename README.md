@@ -139,7 +139,7 @@ the script reproduces the inversion results and the figures of the corresponding
 | 6 | Custom phases | `demo_custom_phases/` | — | `phases.in` in folder | ray paths for user-defined phases |
 
 Approximate run times on a 4-core desktop: examples 1–4 take a few minutes each; example 5
-takes about 20–40 min (8 iterations, 16,974 traveltimes, ~10⁵ velocity nodes).
+takes about 10 min (8 iterations, 16,974 traveltimes, ~10⁵ velocity nodes).
 
 **Re-running a single figure without repeating the inversion** (example 5):
 
@@ -288,7 +288,6 @@ If you use FMT2D, please cite:
 > inversion of velocity and reflector geometry from OBS wide-angle seismic data*,
 > Computers & Geosciences (submitted).
 
-Software archive: *[Zenodo DOI to be inserted]*.
 
 ---
 
