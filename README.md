@@ -62,7 +62,7 @@ FMT2D/
 ├── run_joint_checkerboard_sed.py
 ├── run_pgss_checkerboard.py
 ├── run_scs_inversion.py
-└── docs/                       # theory and user manual (PDF / DOCX)
+└── docs/                       # theory and user manual (PDF)
 ```
 
 Each driver script creates its own working directory, writes all FMT2D input files, runs the
@@ -259,8 +259,8 @@ so every number reported in the manuscript can be regenerated.
 
 ## Documentation
 
-- `docs/FMT2D_Theory_and_User_Manual_v2.1_EN.docx` — theory, file formats, parameter reference
-  and worked examples (English).
+- `FMT2D_Theory_and_User_Manual_v2.1_EN.pdf` — theory, file formats, parameter reference
+  and worked examples.
 
 ---
 
