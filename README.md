@@ -246,7 +246,7 @@ File-by-file descriptions and the meaning of every parameter are given in the ma
 
 ## Data availability
 
-- **Synthetic examples (1–4, 6)** are generated entirely by the provided scripts; no external
+- **Synthetic examples (1–4)** are generated entirely by the provided scripts; no external
   data are needed.
 - **Real OBS data (example 5)** are included in `SCS_example/` and are also archived at
   *[repository / DOI to be inserted]*. If a redistribution restriction applies, the same data
